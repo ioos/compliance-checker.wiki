@@ -10,7 +10,7 @@ Checkers are comprised of **check methods**, which are methods of the class that
 - A **Result** object
 - An iterable (list) of **Result** objects
 
-A **DSPair** object is an internal object, and depending on what type of file is being inspected, will contain a NetCDF Dataset object or an XML document loaded via etree, along with a [Wicken](//github.com/ioos/wicken) Dogma object, which provides attributes that inspect the other object.
+A **DSPair** object is an internal object, and depending on what type of file is being inspected, will contain a NetCDF Dataset object or an XML document loaded via etree, along with a [Wicken](//github.com/ioos/wicken) Dogma object that provides attributes that inspect the other object.
 
 A **Result** object is a container for data indicating success or failure of a check.  It contains:
 - A priority (`BaseCheck.HIGH`, `BaseCheck.MEDIUM`, `BaseCheck.LOW`)
@@ -22,11 +22,14 @@ A **Result** object is a container for data indicating success or failure of a c
 - An optional list of messages, typically used to indicate why something failed
 - An optional list of child Result objects (advanced usage)
 
-## Contributing To Existing Checkers
+## Contributing to the Compliance Checker
+### Contributing To Existing Checkers
 
 Let's say you were to notice an issue in the CF checker, as in your dataset is failing a check and you don't think it should.  Open the cf.py file and search for the name of the check failing to find the method producing that Result.  You can then adjust the method to correct any issue - fork, commit, and send a PR for discussion.
 
-## Best Practices For Check Methods
+### Implementing Your Own Checker
+A new checker can be added to the check-suite by adding the *NewChecker*BaseCheck method to the compliance_checker/runner.py file.  The format for the checker can be copied from existing checkers.
+#### Best Practices For Check Methods
 
 - If your check method is optional/conditional, don't return a failure - just return None
 - Use messages for failures, and be explicit - put values, variable names, etc in them.
@@ -36,6 +39,4 @@ Let's say you were to notice an issue in the CF checker, as in your dataset is f
 - There's a lot of flexibility to how you structure your Result objects - if you have a method that checks if a global attribute is present AND has to be a certain value, you can either return a list of two Result objects (likely using True/False for their values), OR you can return one Result object with a value of `(1, 2)` with a message saying something like "Attribute (attrname) present but value (the_value) was not (expected value)".
 - There's a number of helper/utility methods for CF related checks to classify variables, etc - look around cf/cf.py and cf/util.py for something that may suit your needs.
 
-## Implementing Your Own Checker
 
-@TODO
