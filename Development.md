@@ -1,3 +1,5 @@
+# Compliance Checker Development
+
 ## Compliance Checker internals
 
 Portions of the compliance checker are modeled after standard Python unit tests.
@@ -23,13 +25,67 @@ A **Result** object is a container for data indicating success or failure of a c
 - An optional list of child Result objects (advanced usage)
 
 ## Contributing to the Compliance Checker
+
 ### Contributing To Existing Checkers
 
 Let's say you were to notice an issue in the CF checker, as in your dataset is failing a check and you don't think it should.  Open the cf.py file and search for the name of the check failing to find the method producing that Result.  You can then adjust the method to correct any issue - fork, commit, and send a PR for discussion.
 
 ### Implementing Your Own Checker
-A new checker can be added to the check-suite by adding the *NewChecker*BaseCheck method to the compliance_checker/runner.py file.  The format for the checker can be copied from existing checkers.
-#### Best Practices For Check Methods
+
+(pending Plugin merge)
+
+The Compliance Checker features a plugin system that allows you to author your own CheckSuite to suit your organization's needs. A CC Plugin is a **separate** Python project that the Compliance Checker will discover at run-time.
+
+A basic and working example of a real CC Plugin can be found at [ioos/cc-plugin-glider](http://github.com/ioos/cc-plugin-glider.git).
+
+#### Getting Started
+
+You'll need a `setup.py`.  Follow the template set in [cc-glider-plugin](https://github.com/ioos/cc-plugin-glider/blob/beada22f95a52ee2969e405fa4b90e5df701ca12/setup.py).  Here's a basic example for a plugin that checks "whizbang" compliance:
+
+```python
+from __future__ import with_statement
+import sys
+
+from setuptools import setup, find_packages
+
+from cc_plugin_whizbang import __version__
+
+def readme():
+    with open('README.md') as f:
+        return f.read()
+
+reqs = [line.strip() for line in open('requirements.txt')]
+
+setup(name               = "cc-plugin-whizbang",
+    version              = __version__,
+    description          = "Compliance Checker WhizBang plugin",
+    long_description     = readme(),
+    license              = 'Apache License 2.0',
+    author               = "You",
+    author_email         = "you@example.com",
+    url                  = "https://github.com/org/cc-plugin-whizbang",
+    packages             = find_packages(),
+    install_requires     = reqs,
+    classifiers          = [
+            'Development Status :: 5 - Production/Stable',
+            'Intended Audience :: Developers',
+            'Intended Audience :: Science/Research',
+            'License :: OSI Approved :: Apache Software License',
+            'Operating System :: POSIX :: Linux',
+            'Programming Language :: Python',
+            'Topic :: Scientific/Engineering',
+        ],
+    entry_points         = {
+        'compliance_checker.suites': [
+            'whizbang = cc_plugin_whizbang.whizbang.WhizBangCheck',
+        ]
+    }
+)
+```
+
+The `entry_points` entry is the glue that allows Compliance Checker to find this package.  When you install via `pip install .` or `pip install -e .` to the same environment that Compliance Checker is in, Compliance Checker will now find your plugin.
+
+### Best Practices For Check Methods
 
 - If your check method is optional/conditional, don't return a failure - just return None
 - Use messages for failures, and be explicit - put values, variable names, etc in them.
