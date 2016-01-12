@@ -1,6 +1,6 @@
 # Version 2.0
 
-[Version 2.0](https://github.com/ioos/compliance-checker/releases) of the compliance checker was released in November 2015.  This release included unicode support, a number of new output formats, and support for the checker plug-in concept.    
+[Version 2.0](https://github.com/ioos/compliance-checker/releases) of the compliance checker was released in November 2015.  This release included unicode support, a number of new output formats, and support for the checker plug-in concept. In addition to the major 2.0 release, an online version of the compliance checker was made available and has a project on github to support it: [ioos/compliance-checker-web](https://github.com/ioos/compliance-checker-web)   
 
 # Version 2.1
 
