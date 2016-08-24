@@ -14,6 +14,19 @@ As part of this version documentation will also be updated.
 
 As part of this version documentation will also be updated.  
 
+#Version 2.3
+
+[Version 2.3](https://github.com/ioos/compliance-checker/milestone/7) will:
+* improve language for prescribing corrective actions
+* add documentation and example files that are 100% compliant
+* improve the standard name check 
+* provide a mechanism for dynamically updating the list of valid standard names
+* provide a restful interface for working with DAP URLs
+* provide ability to check file compliance using the CDL
+
+#Version 3.0
+Version 3.0 will provide improved feature detection for the CF Checker.  The CF Checker will be refactored so that it checks each section of the CF conventions based on the detected feature. The feature detection code written for the [NCEI plugin](https://github.com/ioos/cc-plugin-ncei/blob/master/cc_plugin_ncei/util.py), which defined features by the combination and order of dimensions/coordinate variables in variables, will likely be leveraged in this refactor.  
+
 # Compliance Checker Plug-Ins
 
 ## ACDD 1.3
@@ -22,11 +35,12 @@ Add ACDD 1.3 checker, while continuing to support ACDD 1.2 checker - accomplishe
 
 ## NCEI 1.1
 
-Implement [NCEI checker](https://github.com/ioos/cc-plugin-ncei) using NCEI 1.1  templates.  
+Implement [NCEI checker](https://github.com/ioos/cc-plugin-ncei) using NCEI 1.1  templates. 
+RELEASED 6/15/16 
 
 ## NCEI 2.0 
 
-Consider implementing NCEI 2.0 checker after completing ACDD 1.3 checker
+Add NCEI checker for 2.0 templates checker
 
 ## UGrid
 
@@ -34,4 +48,4 @@ Need more info about current status of UGRID templates before proceeding
 
 ## COMT
 
-Checker to support COMT modeling groups submission of data to COMT TDS
+Potentially write checker to support COMT modeling groups submission of data to COMT TDS.  
