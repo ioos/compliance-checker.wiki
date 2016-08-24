@@ -31,12 +31,16 @@ Version 3.0 will provide improved feature detection for the CF Checker.  The CF 
 
 ## ACDD 1.3
 
+RELEASED 5/3/16
+
 Add ACDD 1.3 checker, while continuing to support ACDD 1.2 checker - accomplished by developing them as separate plug-ins
 
 ## NCEI 1.1
 
-Implement [NCEI checker](https://github.com/ioos/cc-plugin-ncei) using NCEI 1.1  templates. 
 RELEASED 6/15/16 
+
+Implement [NCEI checker](https://github.com/ioos/cc-plugin-ncei) using NCEI 1.1  templates. 
+
 
 ## NCEI 2.0 
 
