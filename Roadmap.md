@@ -49,6 +49,8 @@ Implement [NCEI checker](https://github.com/ioos/cc-plugin-ncei) using NCEI 1.1 
 
 Add NCEI checker for 2.0 templates checker
 
+This will be released in two phases, the first will include all feature types except for Swath, the 2nd will add the Swath feature type (after the NCEI Gold Standard file for Swath has been released).  
+
 ## UGrid
 
 Need more info about current status of UGRID templates before proceeding
