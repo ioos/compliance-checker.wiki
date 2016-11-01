@@ -79,3 +79,7 @@ Need more info about current status of UGRID templates before proceeding
 ## COMT
 
 Potentially write checker to support COMT modeling groups submission of data to COMT TDS.  
+
+## IOOS NetCDF Metadata Check
+
+See #358 and the [IOOS Metadata Profile for NetCDF] (https://ioos.github.io/ioos-netcdf/ioos-netcdf-metadata-description-v1_1/)
