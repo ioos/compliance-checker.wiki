@@ -79,6 +79,10 @@ The release also includes updates to the global sea_name attribute to query the 
 
 Need more info about current status of UGRID templates before proceeding
 
+## SGrid
+
+See the [SGRID Plug-in Repo](https://github.com/ioos/cc-plugin-sgrid)
+
 ## COMT
 
 Potentially write checker to support COMT modeling groups submission of data to COMT TDS.  
