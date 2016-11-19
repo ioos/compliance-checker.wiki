@@ -36,18 +36,21 @@ RELEASED 10/3/16
 * Fixes bug that overwrites JSON output when multiple checks are performed
 
 #Version 3.0
-Version 3.0 will provide improved feature detection for the CF Checker.  The CF Checker will be refactored so that it checks each section of the CF conventions based on the detected feature. The feature detection code written for the [NCEI plugin](https://github.com/ioos/cc-plugin-ncei/blob/master/cc_plugin_ncei/util.py), which defined features by the combination and order of dimensions/coordinate variables in variables, will likely be leveraged in this refactor.  
 
-##Release Candidate 1 for v3.0
+RELEASED 11/14/16
 
-RELEASED 11/1/16
-
-* Major refactor of CF Checks for Chapter 1 - 6
-* Inclusion of many more example datasets into unit tests
-* Tighter integration between CF checks and the feature detection introduced by NCEI's checked cfutil.py 
-* Fixed several feature mis-identification issues with regards to coordinate checks and reduced-horizontal-grids. 
-* Improved result titles and corrective action messages
-
+[Version 3.0](https://github.com/ioos/compliance-checker/releases/tag/3.0.0) includes:
+* Refactoring of all sections to include better feature detection
+* Correction of several major bugs related to mis-classification of data
+* Scoring updates
+* Improved grid support allowing the checker to accurately identify grid types and perform appropriate Chapter 4 and 5 checks 
+* Improvement of code readability and documentation 
+* Feature Detection
+* New methods for identifying coordinate systems
+* New Methods for identifying geophysical variables in an arbitrary dataset
+* Integration tests including several datasets from the IOOS Catalog
+* Refactoring of checks to provide consistent conventions with naming, iteration, and return types.
+* Removal of results grouping
 
 # Compliance Checker Plug-Ins
 
