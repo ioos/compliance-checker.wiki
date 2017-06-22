@@ -35,7 +35,7 @@ RELEASED 10/3/16
 * Added NODC sea names check to gliderDAC
 * Fixes bug that overwrites JSON output when multiple checks are performed
 
-#Version 3.0
+# Version 3.0
 
 RELEASED 11/14/16
 
