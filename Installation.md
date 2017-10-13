@@ -38,7 +38,7 @@ The Python dependencies require several underlying system packages that most pac
 Use [HomeBrew](https://brew.sh/)
 
 ```
-brew install hdf5 netcdf udunits gfortran 
+brew install hdf5 netcdf udunits gfortran libxml2 libxslt libffi
 ```
 ## Ubuntu
 
