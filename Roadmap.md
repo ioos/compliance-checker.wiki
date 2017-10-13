@@ -17,7 +17,7 @@ RELEASED 5/3/16
 
 As part of this version documentation will also be updated.  
 
-#Version 2.3
+# Version 2.3
 
 RELEASED 10/3/16
 
