@@ -77,7 +77,7 @@ setup(name               = "cc-plugin-whizbang",
         ],
     entry_points         = {
         'compliance_checker.suites': [
-            'whizbang = cc_plugin_whizbang.whizbang.WhizBangCheck',
+            'whizbang = cc_plugin_whizbang.whizbang:WhizBangCheck',
         ]
     }
 )
