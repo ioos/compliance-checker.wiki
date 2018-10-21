@@ -1,7 +1,7 @@
 # Compliance Checker Development
 
 ## Installation in Editable Mode
-`compliance-checker` depends on many external C libraries
+`compliance-checker` depends on many external C libraries. 
 The easiest way to install in editable mode on MS-Windows/OS X/Linux is with `conda`.
 
 ```shell
