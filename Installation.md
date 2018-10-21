@@ -1,5 +1,5 @@
 # Using Conda
-`compliance-checker` depends on many external C libraries
+`compliance-checker` depends on many external C libraries. 
 The easiest way to install on MS-Windows/OS X/Linux is with `conda`.
 
 ```shell
