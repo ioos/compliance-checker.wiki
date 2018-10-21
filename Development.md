@@ -5,7 +5,8 @@
 The easiest way to install in editable mode on MS-Windows/OS X/Linux is with `conda`.
 
 ```shell
-$ conda install -c conda-forge --file requirements.txt
+$ python gen_conda_requirements.py --groups requirements.txt --py3 > conda-requirements.txt
+$ conda install -c conda-forge --file conda-requirements.txt --file test_requirements.txt
 $ pip install -e .
 ```
 
