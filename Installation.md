@@ -105,7 +105,7 @@ pip install compliance-checker
 Run python on your virtual environment and try:
 
 ```
-from compliance_checker.runner import ComplianceCheckerCheckSuite
+from compliance_checker.runner import ComplianceChecker
 ```
 
 If it succeeds, then the Compliance Checker should be working correctly.
