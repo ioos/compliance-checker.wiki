@@ -1,5 +1,14 @@
 # Compliance Checker Development
 
+## Installation in Editable Mode
+`compliance-checker` depends on many external C libraries
+The easiest way to install in editable mode on MS-Windows/OS X/Linux is with `conda`.
+
+```shell
+$ conda install -c conda-forge --file requirements.txt
+$ pip install -e .
+```
+
 ## Compliance Checker internals
 
 Portions of the compliance checker are modeled after standard Python unit tests.
