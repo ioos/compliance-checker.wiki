@@ -38,7 +38,32 @@ A **Result** object is a container for data indicating success or failure of a c
 
 ### Contributing To Existing Checkers
 
-Let's say you were to notice an issue in the CF checker, as in your dataset is failing a check and you don't think it should.  Open the cf.py file and search for the name of the check failing to find the method producing that Result.  You can then adjust the method to correct any issue - fork, commit, and send a PR for discussion.
+Let's say you were to notice an issue in the CF checker, as in your dataset is failing a check and you don't think it should.  Open the cf.py file and search for the name of the check failing to find the method producing that Result.  You can then adjust the method to correct any issue - fork, commit, and send a PR for discussion. In order for your changes to be visible to the Compliance Checker, it's advised to uninstall the currently installed version from `pip`:
+    `pip uninstall compliance-checker`
+and re-run `python setup.py develop`. Alternatively, you can run
+    `pip install -e . --no-cache-dir`
+to `pip`-install in editable mode without using the previously cached version.
+
+#### Extending Base Classes
+If you are creating a new checker within the built-in check suite (e.g. updating the IOOS Metadata Profile from v1.1 to v1.2), we elect to keep the old checker versions (meaning each class) and simply extend the base classes with the new information (hooray object-oriented design!). To ensure your checker is registered, the `register_checker = True` member must be present in the class. Additionally, you will need to examine the `setup.py` file and write in the path to the new Checker class as a check suite:
+```
+    entry_points         = {
+        'console_scripts': [
+            'compliance-checker = cchecker:main'
+        ],
+        'compliance_checker.suites': [
+            'cf = compliance_checker.cf.cf:CFBaseCheck',
+            'acdd-1.1 = compliance_checker.acdd:ACDD1_1Check',
+            'acdd-1.3 = compliance_checker.acdd:ACDD1_3Check',
+            'ioos_sos = compliance_checker.ioos:IOOSBaseSOSCheck',
+            'ioos-0.1 = compliance_checker.ioos:IOOS0_1Check',
+            'ioos-1.1 = compliance_checker.ioos:IOOS1_1Check',
+            'ioos-1.2 = compliance_checker.ioos:IOOS1_2Check',  # <-- entry point now exists, will discover the class
+        ]
+    },
+
+```
+
 
 ### Implementing Your Own Checker
 
