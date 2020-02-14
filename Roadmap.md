@@ -89,4 +89,4 @@ Potentially write checker to support COMT modeling groups submission of data to 
 
 ## IOOS NetCDF Metadata Check
 
-See #358 and the [IOOS Metadata Profile for NetCDF] (https://ioos.github.io/ioos-netcdf/ioos-netcdf-metadata-description-v1_1/)
+See #358 and the [IOOS Metadata Profile for NetCDF](https://ioos.github.io/ioos-netcdf/ioos-netcdf-metadata-description-v1_1/)
