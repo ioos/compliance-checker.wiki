@@ -71,7 +71,7 @@ Implement [NCEI checker](https://github.com/ioos/cc-plugin-ncei) using NCEI 1.1 
 
 RELEASED 11/1/16
 
-Implement [NCEI checker] (https://github.com/ioos/cc-plugin-ncei) using NCEI 2.0 templates for point, timeSeries, trajectory, profile, timeSeriesProfile, trajectoryProfile, and grid feature types.  The swath feature type will be added after the NCEI Gold Standard file for Swath has been released.   
+Implement [NCEI checker](https://github.com/ioos/cc-plugin-ncei) using NCEI 2.0 templates for point, timeSeries, trajectory, profile, timeSeriesProfile, trajectoryProfile, and grid feature types.  The swath feature type will be added after the NCEI Gold Standard file for Swath has been released.   
 
 The release also includes updates to the global sea_name attribute to query the NCEI vocabulary lookup service, removal of the check for allowable variable names for the elevation variable, and removal of the requirement for a comment attribute.
 
