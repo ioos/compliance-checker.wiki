@@ -13,17 +13,11 @@ https://github.com/ioos/notebooks_demos/wiki/Installing-Conda-Python-with-the-IO
 
 # Using pip
 
-When using pip the user must install the non-Python dependencies first.
-Known C library dependencies include:
-  - UDUNITS (2.x series)
-  - HDF5
-  - NetCDF4
-  - libxml2/libxslt
+Starting from version 4.3.4 of compliance-checker one can just pip install the wheel with:
 
-Installation for these libraries will vary depending on your choice of operating system and method of installation
-(i.e. binary packages versus compiling from source).
-For more information on installing these libraries,
-reference the documentation from the individual libraries.
+```shell
+$ pip install compliance-checker 
+```
 
 To install locally, set up a virtual environment (recommend using
 [virtualenv-burrito](https://github.com/brainsik/virtualenv-burrito)).
